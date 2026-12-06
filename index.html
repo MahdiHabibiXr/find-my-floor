@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طبقهٔ من کجاست؟ · برج کامنت‌ها</title>
+<style>
+  :root{--bg:#07091a;--card:#121634;--line:#2a2f5e;--txt:#eef0ff;--mut:#9aa0c8;--acc:#ffc93c;--acc2:#5ad1ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:Vazirmatn,"Segoe UI",Tahoma,sans-serif;min-height:100vh}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px;display:grid;grid-template-columns:1fr 220px;gap:24px}
+  @media(max-width:760px){.wrap{grid-template-columns:1fr}.tower{order:2;height:520px}}
+  h1{margin:0 0 6px;font-size:34px}
+  .sub{color:var(--mut);margin:0 0 22px;line-height:1.8}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  .stat b{display:block;font-size:20px;color:var(--acc)}
+  .stat span{font-size:12px;color:var(--mut)}
+  form{display:flex;gap:8px}
+  .in{flex:1;display:flex;align-items:center;background:#fff;border-radius:12px;padding:0 14px;direction:ltr}
+  .in span{color:#888;font-size:20px}
+  input{flex:1;border:0;outline:0;font-size:20px;padding:14px 6px;direction:ltr;background:transparent;color:#111}
+  button{border:0;border-radius:12px;background:var(--acc);color:#1a1300;font-weight:700;font-size:18px;padding:0 22px;cursor:pointer;font-family:inherit}
+  .res{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:none}
+  .res.on{display:block}
+  .big{font-size:54px;font-weight:800;color:var(--acc);line-height:1.1}
+  .handle{direction:ltr;display:inline-block;color:var(--acc2);font-size:18px}
+  .facts{margin:16px 0 0;padding:0;list-style:none;line-height:2.1}
+  .facts li::before{content:"• ";color:var(--acc)}
+  .nb{margin-top:14px;color:var(--mut);font-size:14px;line-height:1.9}
+  .nb span{direction:ltr;display:inline-block;color:var(--txt)}
+  .cta{margin-top:18px;padding:12px 14px;border-radius:12px;background:#1b2150;line-height:1.8}
+  .tower{position:relative;height:640px;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+    background:linear-gradient(to top,#8fd3ff 0%,#3a7bd5 6%,#1c3f8a 30%,#0b1440 76%,#000 84%,#000 100%)}
+  .stars{position:absolute;inset:0 0 16% 0;background-image:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 10%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 60%,#fff,transparent),radial-gradient(1px 1px at 85% 45%,#fff,transparent),radial-gradient(1px 1px at 10% 80%,#fff,transparent),radial-gradient(1px 1px at 55% 25%,#fff,transparent)}
+  .shaft{position:absolute;bottom:0;left:50%;width:26px;margin-left:-13px;background:linear-gradient(90deg,#cfd6ea,#8790b5);height:100%}
+  .mk{position:absolute;right:6px;left:6px;height:0;border-top:1px dashed rgba(255,255,255,.35);font-size:11px;color:#dfe3ff}
+  .mk span{position:absolute;top:-16px;right:0;background:rgba(0,0,0,.35);padding:1px 6px;border-radius:6px}
+  .mk.space{border-top:2px solid #ff7ad9}.mk.space span{color:#ff9be4}
+  .you{position:absolute;left:50%;width:0;height:0;display:none}
+  .you.on{display:block}
+  .you i{position:absolute;left:-22px;top:-9px;width:44px;height:18px;background:var(--acc);border-radius:9px;box-shadow:0 0 18px var(--acc)}
+  .you em{position:absolute;right:26px;top:-13px;font-style:normal;background:var(--acc);color:#1a1300;font-weight:700;border-radius:8px;padding:2px 8px;white-space:nowrap;font-size:13px}
+  .note{grid-column:1/-1;color:var(--mut);font-size:12px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main>
+    <h1>طبقهٔ من کجاست؟ 🏙</h1>
+    <p class="sub">هر کسی زیر قسمت‌های «برج» کامنت گذاشته، یه طبقه داره. آیدی اینستاگرامت رو بنویس تا طبقه‌ت رو پیدا کنی.</p>
+    <div class="stats">
+      <div class="stat"><b id="sTot">۴۳٬۲۴۷</b><span>طبقه</span></div>
+      <div class="stat"><b id="sKm">۱۲۹٫۷ کیلومتر</b><span>ارتفاع برج</span></div>
+      <div class="stat"><b>۳۳٬۳۳۴</b><span>طبقهٔ مرز فضا (۱۰۰ کیلومتر)</span></div>
+    </div>
+    <form id="f" autocomplete="off">
+      <div class="in"><span>@</span><input id="q" placeholder="username" spellcheck="false"></div>
+      <button>پیدا کن</button>
+    </form>
+    <div class="res" id="res"></div>
+  </main>
+  <aside class="tower" id="tower">
+    <div class="stars"></div>
+    <div class="shaft"></div>
+    <div class="you" id="you"><i></i><em id="youT"></em></div>
+  </aside>
+  <p class="note">آمار تا ۱۴ آذر ۱۴۰۵ (قسمت ۱۰). هر حساب فقط یک طبقه دارد: طبقه از اولین کامنتش ساخته شده. هر طبقه ۳ متر حساب شده. کامنت‌های جدید در قسمت بعد اضافه می‌شوند.</p>
+</div>
+<script src="floors.js"></script>
+<script>
+const FA=n=>n.toLocaleString('fa-IR');
+const TOTAL=43247, M=3;
+const LAND=[ // floor, label
+  [145,'برج میلاد'],[2950,'قلهٔ اورست'],[3670,'ارتفاع پرواز هواپیما'],[8333,'لایهٔ ازن (۲۵ کیلومتر)'],[33334,'🚀 مرز فضا'],[43247,'نوک برج']];
+const EP={4:'قسمت ۴ (کافه)',5:'قسمت ۵',9:'قسمت ۹',10:'قسمت ۱۰ (رسیدیم به فضا)'};
+// non-linear scale so low floors are visible: position by sqrt
+const pos=f=>Math.sqrt(f/TOTAL);
+const tw=document.getElementById('tower');
+for(const [f,l] of LAND){const d=document.createElement('div');d.className='mk'+(f===33334?' space':'');d.style.bottom=(pos(f)*96)+'%';d.innerHTML='<span>'+l+' · '+FA(f)+'</span>';tw.appendChild(d)}
+const byFloor={};for(const [u,[f]] of Object.entries(window.FLOORS||{}))byFloor[f]=u;
+document.getElementById('f').onsubmit=e=>{
+  e.preventDefault();
+  const u=document.getElementById('q').value.trim().replace(/^@/,'').toLowerCase();
+  const r=document.getElementById('res'), you=document.getElementById('you');
+  r.classList.add('on');
+  const hit=(window.FLOORS||{})[u];
+  if(!u){r.innerHTML='آیدی رو بنویس 🙂';return}
+  if(!hit){you.classList.remove('on');
+    r.innerHTML='<div style="font-size:22px">هنوز طبقه نداری 😢</div><div class="cta">زیر آخرین قسمت «برج» یه کامنت بذار؛ توی قسمت بعد یه طبقه به اسم <span class="handle">@'+u.replace(/[<>&"]/g,'')+'</span> ساخته می‌شه.</div>';return}
+  const [f,ep]=hit, m=f*M, km=m/1000;
+  const below=LAND.filter(x=>x[0]<=f&&x[0]!==TOTAL).map(x=>x[1]);
+  const space=f>=33334;
+  const facts=[
+    'ارتفاع: '+(m<1000?FA(m)+' متر':FA(Math.round(km*10)/10)+' کیلومتر')+' بالای زمین',
+    'ساخته‌شده در '+(EP[ep]||('قسمت '+FA(ep))),
+    f===33334?'🚀 خودِ طبقهٔ مرز فضا! برج با کامنت تو رسید به فضا':space?'طبقه‌ت توی فضاست! 🚀 '+FA(f-33334)+' طبقه بالاتر از مرز فضا':'تا مرز فضا '+FA(33334-f)+' طبقه فاصله داری',
+  ];
+  if(below.length)facts.push('بالاتر از: '+below.join('، '));
+  const nb=[f-1,f+1].filter(x=>byFloor[x]).map(x=>'طبقهٔ '+FA(x)+': <span>@'+byFloor[x]+'</span>');
+  r.innerHTML='<div class="handle">@'+u+'</div><div class="big">طبقهٔ '+FA(f)+'</div><ul class="facts">'+facts.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
+    (nb.length?'<div class="nb">همسایه‌هات: '+nb.join(' · ')+'</div>':'')+
+    '<div class="cta">دوستت هم طبقه داره؟ آیدیش رو امتحان کن 👆</div>';
+  document.getElementById('youT').textContent='تو · '+FA(f);
+  you.style.bottom=(pos(f)*96)+'%';you.classList.add('on');
+};
+const qp=new URLSearchParams(location.search).get('u');
+if(qp){document.getElementById('q').value=qp;document.getElementById('f').requestSubmit()}
+</script>
+</body>
+</html>
